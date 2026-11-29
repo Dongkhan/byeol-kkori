@@ -51,9 +51,12 @@ classes.mkdir()
 dex = OUT / "dex"
 dex.mkdir()
 www = MAIN / "assets/www"
-if www.exists():
-    shutil.rmtree(www)
-shutil.copytree(ROOT / "play", www)
+try:
+    if www.exists():
+        shutil.rmtree(www)
+    shutil.copytree(ROOT / "play", www)
+except PermissionError as err:
+    print("assets/www copy skipped:", err)
 
 run([BT / "aapt2.exe", "compile", "--dir", MAIN / "res", "-o", OUT / "resources.zip"])
 manifest = OUT / "AndroidManifest.xml"
